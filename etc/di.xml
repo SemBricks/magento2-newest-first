@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Model\Product\Action">
+        <plugin name="sembricks_newestfirst_flush_new" type="Sembricks\NewestFirst\Plugin\ProductActionPlugin"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\Widget\NewWidget">
+        <plugin name="sembricks_newestfirst_hourly_key" type="Sembricks\NewestFirst\Plugin\NewWidgetCacheKeyPlugin"/>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="sembricks_newestfirst_apply" xsi:type="object">Sembricks\NewestFirst\Console\Command\ApplyCommand</item>
+                <item name="sembricks_newestfirst_revert" xsi:type="object">Sembricks\NewestFirst\Console\Command\RevertCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Sembricks\NewestFirst\Console\Command\ApplyCommand">
+        <arguments>
+            <argument name="positionUpdater" xsi:type="object">Sembricks\NewestFirst\Model\PositionUpdater\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Sembricks\NewestFirst\Console\Command\RevertCommand">
+        <arguments>
+            <argument name="positionUpdater" xsi:type="object">Sembricks\NewestFirst\Model\PositionUpdater\Proxy</argument>
+        </arguments>
+    </type>
+</config>

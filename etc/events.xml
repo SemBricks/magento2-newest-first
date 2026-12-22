@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_save_before">
+        <observer name="sembricks_newestfirst_mark_new" instance="Sembricks\NewestFirst\Observer\MarkNewProduct"/>
+    </event>
+    <event name="catalog_product_save_commit_after">
+        <observer name="sembricks_newestfirst_position" instance="Sembricks\NewestFirst\Observer\SetProductPositions"/>
+        <observer name="sembricks_newestfirst_flush_new" instance="Sembricks\NewestFirst\Observer\FlushNewProductsCache"/>
+    </event>
+    <event name="catalog_category_save_commit_after">
+        <observer name="sembricks_newestfirst_category_position" instance="Sembricks\NewestFirst\Observer\SetCategoryPositions"/>
+    </event>
+</config>

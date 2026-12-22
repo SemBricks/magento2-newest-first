@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sembricks_newestfirst>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <new_products>
+                <refresh>1</refresh>
+            </new_products>
+        </sembricks_newestfirst>
+    </default>
+</config>

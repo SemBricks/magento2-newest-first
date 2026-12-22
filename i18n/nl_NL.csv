@@ -1,0 +1,8 @@
+"Newest First","Nieuwste eerst"
+"Category Positions","Categorieposities"
+"Newest Products First","Nieuwste producten eerst"
+"When a product is added to a category without a position (0), it gets position -product_id, so newer products come first in categories sorted by Position. Positions you set by hand are left alone. For existing products run <code>bin/magento sembricks:newest-first:apply</code>.","Krijgt een product in een categorie geen positie (0), dan wordt die -product_id, zodat nieuwere producten bovenaan staan in categorieën die op Positie sorteren. Zelf ingestelde posities blijven staan. Voor bestaande producten: <code>bin/magento sembricks:newest-first:apply</code>."
+"New Products Widget","Widget Nieuwe producten"
+"Keep New Products Widget Up to Date","Widget Nieuwe producten actueel houden"
+"Refreshes the ""Catalog New Products List"" widget (block cache and full page cache) when a product is enabled, disabled or saved, also through mass actions. Without this Magento keeps the widget for up to 24 hours.","Vernieuwt de widget ""Catalog New Products List"" (block cache en full page cache) zodra een product wordt in- of uitgeschakeld of opgeslagen, ook via massa-acties. Zonder dit bewaart Magento de widget tot 24 uur."
+"Sembricks Newest First","Sembricks Nieuwste eerst"

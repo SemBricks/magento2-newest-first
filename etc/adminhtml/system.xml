@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) SemBricks (https://sembricks.com)
+ * See LICENSE for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="sembricks_newestfirst" translate="label" sortOrder="1010" showInDefault="1">
+            <label>Newest First</label>
+            <tab>catalog</tab>
+            <resource>Sembricks_NewestFirst::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>Category Positions</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Newest Products First</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[When a product is added to a category without a position (0), it gets position -product_id, so newer products come first in categories sorted by Position. Positions you set by hand are left alone. For existing products run <code>bin/magento sembricks:newest-first:apply</code>.]]></comment>
+                </field>
+            </group>
+            <group id="new_products" translate="label" sortOrder="20" showInDefault="1">
+                <label>New Products Widget</label>
+                <field id="refresh" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Keep New Products Widget Up to Date</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Refreshes the "Catalog New Products List" widget (block cache and full page cache) when a product is enabled, disabled or saved, also through mass actions. Without this Magento keeps the widget for up to 24 hours.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
